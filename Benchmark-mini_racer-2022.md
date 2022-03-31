@@ -7,11 +7,11 @@ I couldn't compare on adJ 7.1a1 because libv8 has compilation issues with the re
 
 Then I used a Laptop with:
 
-> Processor: Intel(R) Core(TM) i5-8265U 8 cores.
-> RAM: 8GB
-> Operating System: Ubuntu 21.10
-> Node.js: 16.14.0 installed with nvm
-> Ruby: 3.0.0 installed with rvm with gemsets in user space
+* Processor: Intel(R) Core(TM) i5-8265U 8 cores.
+* RAM: 8GB
+* Operating System: Ubuntu 21.10
+* Node.js: 16.14.0 installed with nvm
+* Ruby: 3.0.0 installed with rvm with gemsets in user space
 
 
 # Preparation of the mini_racer benchmark
