@@ -1,5 +1,5 @@
 
-Today March 31st, 2022 I compared speed of mini_racer and plain Node.js.
+Today March 31st, 2022 I compared speed of `mini_racer` and Node.js.
 
 # Platform
 
@@ -14,7 +14,7 @@ Then I used a Laptop with:
 * Ruby: 3.0.0 installed with rvm with gemsets in user space
 
 
-# Preparation of the mini_racer benchmark
+# Preparation of the `mini_racer` benchmark
 
 I cloned the master branch of mini_racer and run
 bundle
@@ -33,7 +33,7 @@ Building native extensions. This could take a while...
 Successfully installed mini_racer-0.6.2
 ```
 
-I did
+To run the babel benchmark I did
 ```
 cd mini_racer/bechmark/babel
 ```
@@ -53,7 +53,10 @@ And then with `Node.js`
 % node bench_node.js 
 ```
 
-# Results
+To run the uglify benchmark I did analogus steps in the directory `benchmark/exec_js_uglify`
+
+
+# Results of babel benchmark
 
 ```
 % bundle exec ruby bench.rb 
@@ -108,6 +111,28 @@ Running V8 version 9.4.146.24-node.20
 576 transpile 10 times
 ```
 
-Cleaning and comparing this results, mini_racer in all the cases is slower than node.js.  In its fastest case is 2.6% slower and its slowest case it is 19.5% slower with an average of 10% slower.
+Cleaning and comparing this results, `mini_racer` in all the cases is slower than Node.js.  In its fastest case it is 2.6% slower and its slowest case it is 19.5% slower with an average of 10% slower.
 
-In conclusion 
+
+# Results of uglify benchmark
+
+```
+exec_js_uglify master % bundle exec ruby bench.rb node
+Benching with node
+node minify discourse_app.js 11000.563412ms
+node minify discourse_app_minified.js 9899.891416999999ms
+node minify discourse_app.js twice (2 threads) 13247.968232ms
+
+exec_js_uglify master % bundle exec ruby bench.rb mini_racer
+Benching with mini_racer
+mini_racer minify discourse_app.js 13102.9107ms
+mini_racer minify discourse_app_minified.js 12039.30939ms
+mini_racer minify discourse_app.js twice (2 threads) 16506.145027ms
+```
+
+Here `mini_racer` was between 19,1% slower and 24,5% slower with an average of 21.7%.
+
+
+# Conclusion
+
+For short javascript task mini_racer is 10% slower than Node.js, for longer task mini_racer is 21.7% slower than Node.js.
