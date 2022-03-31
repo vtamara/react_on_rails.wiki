@@ -135,4 +135,4 @@ Here `mini_racer` was between 19,1% slower and 24,5% slower with an average of 2
 
 # Conclusion
 
-For short javascript task mini_racer is 10% slower than Node.js, for longer task mini_racer is 21.7% slower than Node.js.
+For short javascript tasks `mini_racer` is 10% slower than Node.js, for longer tasks `mini_racer` is 21.7% slower than Node.js.
